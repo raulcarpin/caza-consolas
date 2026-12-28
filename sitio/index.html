@@ -7,6 +7,7 @@
 <style>
 :root{--fondo:#edf1ee;--tinta:#14211b;--suave:#56675d;--tarjeta:#fff;--borde:#d3ddd6;--verde:#46780f;--lima:#a5db5b}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
 main{max-width:1000px;margin:auto;padding:16px}
 header{background:var(--tinta);color:#f1f5f0;border-radius:16px;padding:20px}
@@ -76,7 +77,7 @@ leer("consolas.json").then(({ajustes, consolas}) => consolas.forEach(c => {
 
 leer("ofertas.json").then(({actualizado, configurado, ofertas}) => {
   const n = ofertas.length;
-  $("titular").textContent = n ? `${n} ${n === 1 ? "oferta" : "ofertas"} en eBay` : "Hoy no compraría nada";
+  $("titular").textContent = n ? `${n} ${n === 1 ? "oferta" : "ofertas"} en eBay` : configurado ? "Hoy no compraría nada" : "Falta conectar eBay";
   $("fecha").textContent = "Actualizado el " + new Date(actualizado).toLocaleString("es-ES", {dateStyle: "long", timeStyle: "short"});
   if (!n) { $("ofertas").append(crear("p", "vacio", configurado ? "Ningún anuncio llega ahora al margen mínimo." : "Faltan las claves de eBay. El archivo README explica cómo añadirlas.")); return; }
   const nombres = [...new Set(ofertas.map(o => o.consola))];
