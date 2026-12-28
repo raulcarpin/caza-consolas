@@ -1,0 +1,18 @@
+{
+  "ajustes": {
+    "margen_minimo": 25,
+    "envio_estimado": 5,
+    "precio_minimo_porcentaje": 30
+  },
+  "consolas": [
+    {"nombre": "PS4 Pro", "reventa": 120, "buscar": "ps4 pro", "debe_contener": "(ps|playstation) ?4.*\\bpro\\b"},
+    {"nombre": "PS4 Slim", "reventa": 100, "buscar": "ps4 slim", "debe_contener": "(ps|playstation) ?4.*\\bslim\\b"},
+    {"nombre": "PS4", "reventa": 75, "buscar": "consola ps4", "debe_contener": "(ps|playstation) ?4", "no_debe_contener": "\\b(pro|slim)\\b"},
+    {"nombre": "PS5", "reventa": 300, "buscar": "consola ps5", "debe_contener": "(ps|playstation) ?5"},
+    {"nombre": "Switch OLED", "reventa": 175, "buscar": "nintendo switch oled", "debe_contener": "switch.*oled"},
+    {"nombre": "Switch Lite", "reventa": 100, "buscar": "nintendo switch lite", "debe_contener": "switch.*lite"},
+    {"nombre": "Switch", "reventa": 120, "buscar": "consola nintendo switch", "debe_contener": "switch", "no_debe_contener": "lite|oled|switch ?2"},
+    {"nombre": "Xbox Series S", "reventa": 160, "buscar": "xbox series s", "debe_contener": "series s\\b"},
+    {"nombre": "3DS XL", "reventa": 140, "buscar": "nintendo 3ds xl", "debe_contener": "3ds.*\\bxl\\b"}
+  ]
+}
