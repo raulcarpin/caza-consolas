@@ -1,5 +1,5 @@
 {
-  "ajustes": {"margen_minimo": 25, "envio": 5, "precio_minimo_porcentaje": 30},
+  "ajustes": {"margen_minimo": 15, "coste_alto": 120, "margen_minimo_alto": 25, "rentabilidad_minima_alta": 20, "envio": 5, "precio_minimo_porcentaje": 30},
   "consolas": [
     {"nombre": "PS4 Pro", "reventa": 120, "buscar": "ps4 pro", "detectar": "(ps|play ?station|play) ?4.*\\bpro\\b"},
     {"nombre": "PS4 Slim", "reventa": 100, "buscar": "ps4 slim", "detectar": "(ps|play ?station|play) ?4.*\\bslim\\b"},

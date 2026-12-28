@@ -91,11 +91,17 @@ const CLAVE = "caza-consolas";
 let ajustes, consolas, foto = null, filtro = "juego", candidatos = [];
 try { candidatos = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch {}
 
-const maximo = (reventa, envio) => Math.max(0, Math.floor((reventa - ajustes.margen_minimo - envio - 0.7) / 1.05));
+// Regla: hasta coste_alto basta margen_minimo; por encima hacen falta margen_minimo_alto y la rentabilidad mínima
+const cumple = (coste, margen) => coste <= ajustes.coste_alto ? margen >= ajustes.margen_minimo : margen >= ajustes.margen_minimo_alto && margen >= coste * ajustes.rentabilidad_minima_alta / 100;
+function maximo(reventa, envio) {
+  const alto = Math.min(reventa - ajustes.margen_minimo_alto, reventa / (1 + ajustes.rentabilidad_minima_alta / 100));
+  const coste = alto > ajustes.coste_alto ? alto : Math.min(reventa - ajustes.margen_minimo, ajustes.coste_alto);
+  return Math.max(0, Math.floor((coste - envio - 0.7) / 1.05));
+}
 function valorar(c) {
   const coste = c.precio * 1.05 + 0.7 + c.envio, margen = c.reventa - coste;
   const ojo = DUDOSO.test(c.titulo) || c.precio < c.reventa * ajustes.precio_minimo_porcentaje / 100;
-  const veredicto = ojo ? "Ojo: avería o precio sospechoso" : margen >= ajustes.margen_minimo ? "Compraría" : margen > 0 ? "Negociar" : "No compraría";
+  const veredicto = ojo ? "Ojo: avería o precio sospechoso" : cumple(coste, margen) ? "Compraría" : margen > 0 ? "Negociar" : "No compraría";
   return {coste, margen, veredicto, bien: veredicto === "Compraría"};
 }
 function guardar(nuevos) {

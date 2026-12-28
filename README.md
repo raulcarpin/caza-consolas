@@ -14,7 +14,9 @@ No lee Vinted ni Wallapop ni compra nada. Los candidatos se guardan solo en tu n
 
 ## Cambiar precios
 
-Edita `sitio/consolas.json`: `reventa` es a cuánto crees que venderás y `margen_minimo`, lo que quieres ganar. Los valores iniciales son estimaciones.
+Edita `sitio/consolas.json`: `reventa` es a cuánto crees que venderás y los valores iniciales son estimaciones.
+
+Regla de margen: 15 € si el coste total es de 120 € o menos; si es mayor, 25 € y además un 20 % de rentabilidad.
 
 ## Cálculo
 
