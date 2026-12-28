@@ -1,0 +1,14 @@
+{
+  "ajustes": {"margen_minimo": 25, "envio": 5, "precio_minimo_porcentaje": 30},
+  "consolas": [
+    {"nombre": "PS4 Pro", "reventa": 120, "buscar": "ps4 pro", "detectar": "(ps|play ?station|play) ?4.*\\bpro\\b"},
+    {"nombre": "PS4 Slim", "reventa": 100, "buscar": "ps4 slim", "detectar": "(ps|play ?station|play) ?4.*\\bslim\\b"},
+    {"nombre": "PS4", "reventa": 75, "buscar": "consola ps4", "detectar": "(ps|play ?station|play) ?4"},
+    {"nombre": "PS5", "reventa": 300, "buscar": "consola ps5", "detectar": "(ps|play ?station|play) ?5"},
+    {"nombre": "Switch OLED", "reventa": 175, "buscar": "nintendo switch oled", "detectar": "switch.*oled"},
+    {"nombre": "Switch Lite", "reventa": 100, "buscar": "nintendo switch lite", "detectar": "switch.*lite"},
+    {"nombre": "Switch", "reventa": 120, "buscar": "consola nintendo switch", "detectar": "switch(?! ?2)"},
+    {"nombre": "Xbox Series S", "reventa": 160, "buscar": "xbox series s", "detectar": "series s\\b"},
+    {"nombre": "3DS XL", "reventa": 140, "buscar": "nintendo 3ds xl", "detectar": "3ds.*\\bxl\\b"}
+  ]
+}

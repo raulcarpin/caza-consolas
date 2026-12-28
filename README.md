@@ -1,31 +1,23 @@
 # Caza consolas
 
-Busca consolas baratas en eBay.es cada 3 horas con la API oficial, calcula el margen de reventa y publica una página con la foto, el precio y el enlace de cada anuncio. También tiene botones que abren Vinted y Wallapop con la búsqueda ya filtrada.
+Página para comprar consolas baratas en Vinted y revenderlas en Wallapop: <https://raulcarpin.github.io/caza-consolas/>
 
-El bot no compra nada ni lee Vinted o Wallapop.
+- Abre Vinted con la búsqueda filtrada hasta el precio máximo que conviene pagar.
+- Guarda candidatos con foto, enlace, precio, margen y veredicto.
+- Abre Wallapop para comparar el precio de reventa.
 
-## Puesta en marcha
+No lee Vinted ni Wallapop ni compra nada. Los candidatos se guardan solo en tu navegador, no en este repositorio.
 
-1. **Claves de eBay.** Date de alta en <https://developer.ebay.com> y crea un juego de claves de *Production*. eBay puede pedirte trámites adicionales antes de activarlas.
-2. **Guárdalas en GitHub.** En el repositorio: *Settings → Secrets and variables → Actions → New repository secret*. Crea `EBAY_CLIENT_ID` (App ID) y `EBAY_CLIENT_SECRET` (Cert ID). No las escribas en ningún archivo.
-3. **Activa la página.** En *Settings → Pages → Source*, elige *GitHub Actions*. Con una cuenta gratuita, el repositorio tiene que ser público.
-4. **Lánzalo.** En *Actions → Buscar ofertas → Run workflow*. Al terminar muestra la dirección de la página.
+## Instalarla en Android
+
+Ábrela en Chrome y elige *Añadir a pantalla de inicio → Instalar*. Después aparece como opción al pulsar *Compartir* en un anuncio de Vinted.
 
 ## Cambiar precios
 
-Edita `consolas.json`:
-
-- `reventa`: a cuánto crees que venderás esa consola. Los valores iniciales son estimaciones, revísalos.
-- `margen_minimo`: lo que quieres ganar como mínimo, en euros.
-- `envio_estimado`: el envío que se suma si el anuncio no lo indica.
-- `precio_minimo_porcentaje`: descarta anuncios por debajo de ese porcentaje de la reventa, que suelen ser averías, accesorios o estafas.
+Edita `sitio/consolas.json`: `reventa` es a cuánto crees que venderás y `margen_minimo`, lo que quieres ganar. Los valores iniciales son estimaciones.
 
 ## Cálculo
 
-`margen = reventa − (precio + envío)`
+`coste = precio + 5 % + 0,70 € (protección de Vinted) + envío`
 
-No incluye impuestos ni lo que te cueste enviar la consola al venderla.
-
-## Pruebas
-
-`python -m unittest`
+`margen = reventa − coste`

@@ -3,90 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14211b">
 <title>Caza consolas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
 <style>
-:root{--fondo:#edf1ee;--tinta:#14211b;--suave:#56675d;--tarjeta:#fff;--borde:#d3ddd6;--verde:#46780f;--lima:#a5db5b}
+:root{--fondo:#edf1ee;--tinta:#14211b;--suave:#56675d;--tarjeta:#fff;--borde:#d3ddd6;--verde:#46780f;--lima:#a5db5b;--aviso:#9a4a00}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif}
 main{max-width:1000px;margin:auto;padding:16px}
 header{background:var(--tinta);color:#f1f5f0;border-radius:16px;padding:20px}
-h1{margin:0;font-size:30px;line-height:1.15}
-header p{margin:6px 0 0;color:#b4c4ba}
+h1{margin:0 0 14px;font-size:30px;line-height:1.15}
 h2{font-size:20px;margin:28px 0 12px}
-label{display:block;margin:20px 0 12px;color:var(--suave)}
-select{display:block;width:100%;max-width:320px;margin-top:4px;padding:12px;font:inherit;color:var(--tinta);background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px}
-#ofertas{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+dt{color:var(--suave);font-size:14px;line-height:1.25}
+header dt{color:#b4c4ba}
+dd{margin:0;font-size:20px;font-weight:700}
+#mejor{color:var(--lima)}
+button,.boton{font:inherit;font-weight:600;padding:12px 8px;border-radius:12px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--tinta);text-align:center;text-decoration:none;cursor:pointer}
+.principal{background:var(--lima);border-color:var(--lima)}
+#abrir{width:100%;margin-top:18px}
+#filtros{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+#filtros button{border-radius:99px;padding:10px 16px}
+#filtros [aria-pressed=true]{background:var(--tinta);color:#fff}
+#lista{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 article{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-article img,.sinfoto{width:100%;height:210px;object-fit:contain;background:#fff;border-bottom:1px solid var(--borde)}
-.sinfoto{display:grid;place-items:center;color:var(--suave)}
+article img,.sinfoto{width:100%;height:220px;object-fit:contain;border-bottom:1px solid var(--borde)}
+.sinfoto{height:90px;display:grid;place-items:center;color:var(--suave)}
 .cuerpo{padding:16px;display:flex;flex-direction:column;flex:1}
-h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
-.margen{font-size:32px;font-weight:700;color:var(--verde);margin:10px 0 0}
-.nota{color:var(--suave);font-size:14px;margin:0 0 12px}
-.botones{display:flex;gap:8px;margin-top:auto}
-a.boton{flex:1;text-align:center;text-decoration:none;font-weight:600;padding:12px 8px;border-radius:12px;color:var(--tinta);border:1px solid var(--borde)}
-a.principal{background:var(--lima);border-color:var(--lima)}
-.vacio{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:20px}
+.veredicto{align-self:flex-start;font-weight:600;font-size:14px;color:var(--aviso)}
+.bien .veredicto,.bien .margen{color:var(--verde)}
+h3{margin:4px 0 0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.margen{font-size:34px;font-weight:700;margin:8px 0 10px;line-height:1.1}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.botones>*{flex:1 1 90px}
+.vacio,#formulario{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:20px;margin:0}
+#formulario{margin-top:16px;display:grid;gap:14px}
+#formulario h2{margin:0}
+label{display:block;color:var(--suave);min-width:0}
+input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--tinta);background:#fff;border:1px solid var(--borde);border-radius:12px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#vista{max-height:180px;max-width:100%;border-radius:12px}
+#error{color:#a3210f;margin:0}
 #busquedas{list-style:none;margin:0;padding:0;background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px}
 #busquedas li{padding:14px 16px;border-top:1px solid var(--borde)}
 #busquedas li:first-child{border-top:0}
 #busquedas .botones{margin-top:8px}
-a:focus-visible,select:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<header><h1 id="titular">Cargando…</h1><p id="fecha"></p></header>
-<label id="filtro" hidden>Consola<select id="consola"></select></label>
-<section id="ofertas" aria-live="polite"></section>
-<h2>Buscar tú en Vinted y Wallapop</h2>
+<header>
+  <h1 id="titular">Caza consolas</h1>
+  <dl><div><dt>Mejor margen</dt><dd id="mejor">–</dd></div><div><dt>Capital para los «compraría»</dt><dd id="capital">–</dd></div><div><dt>En juego</dt><dd id="cuantos">0</dd></div></dl>
+  <button id="abrir" class="principal">+ Añadir candidato</button>
+</header>
+<form id="formulario" hidden>
+  <h2>Nuevo candidato</h2>
+  <label>Enlace o texto compartido desde Vinted<input id="enlace" autocomplete="off"></label>
+  <label>Título<input id="titulo" autocomplete="off" required maxlength="120"></label>
+  <label>Consola<select id="consola"></select></label>
+  <div class="dos"><label>Precio (€)<input id="precio" inputmode="decimal" required autocomplete="off"></label><label>Envío (€)<input id="envio" inputmode="decimal" required autocomplete="off"></label></div>
+  <label>Reventa estimada (€)<input id="reventa" inputmode="decimal" required autocomplete="off"></label>
+  <label>Foto o captura del anuncio<input id="foto" type="file" accept="image/*"></label>
+  <img id="vista" alt="Foto elegida" hidden>
+  <p id="error" role="alert" hidden></p>
+  <div class="botones"><button class="principal">Guardar</button><button type="button" id="cancelar">Cancelar</button></div>
+</form>
+<div id="filtros"></div>
+<section id="lista"></section>
+<h2>Buscar en Vinted</h2>
 <ul id="busquedas"></ul>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const euros = n => new Intl.NumberFormat("es-ES", {style: "currency", currency: "EUR"}).format(n);
 const crear = (tipo, clase, texto) => { const e = document.createElement(tipo); if (clase) e.className = clase; if (texto) e.textContent = texto; return e; };
-const seguro = url => typeof url === "string" && url.startsWith("https://");
-const boton = (texto, url, principal) => { const a = crear("a", "boton" + (principal ? " principal" : ""), texto); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; };
+const numero = t => /^\s*\d+([.,]\d{1,2})?\s*€?\s*$/.test(t) ? parseFloat(t.replace(",", ".")) : NaN;
+const enlaceBoton = (texto, url, principal) => { const a = crear("a", "boton" + (principal ? " principal" : ""), texto); a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+const boton = (texto, accion) => { const b = crear("button", "", texto); b.type = "button"; b.onclick = accion; return b; };
 const wallapop = texto => "https://es.wallapop.com/search?keywords=" + encodeURIComponent(texto);
-// Vinted suma al comprador un 5 % + 0,70 €
-const maximoVinted = (c, a) => Math.floor((c.reventa - a.margen_minimo - a.envio_estimado - 0.7) / 1.05);
-const vinted = (c, a) => "https://www.vinted.es/catalog?" + new URLSearchParams({search_text: c.buscar, price_from: Math.round(c.reventa * a.precio_minimo_porcentaje / 100), price_to: maximoVinted(c, a), order: "newest_first"});
+const DUDOSO = /averiad|no funciona|no enciende|piezas|\brot[ao]\b|banead|bloquead|sin probar|reparar/i;
+const CLAVE = "caza-consolas";
+let ajustes, consolas, foto = null, filtro = "juego", candidatos = [];
+try { candidatos = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch {}
 
-function tarjeta(o) {
-  const t = crear("article"), cuerpo = crear("div", "cuerpo"), botones = crear("div", "botones");
-  if (seguro(o.imagen)) { const img = crear("img"); img.src = o.imagen; img.alt = o.titulo; img.loading = "lazy"; t.append(img); }
-  else t.append(crear("div", "sinfoto", "Sin foto"));
-  if (seguro(o.enlace)) botones.append(boton("Ver anuncio", o.enlace, true));
-  botones.append(boton("Ver en Wallapop", wallapop(o.consola)));
-  cuerpo.append(crear("h3", "", o.titulo), crear("p", "margen", "+" + euros(o.margen)),
-    crear("p", "nota", `Precio ${euros(o.precio)} + envío ${euros(o.envio)}${o.envio_real ? "" : " (estimado)"}. Reventa estimada ${euros(o.reventa)}.${o.estado ? " " + o.estado + "." : ""}`), botones);
+const maximo = (reventa, envio) => Math.max(0, Math.floor((reventa - ajustes.margen_minimo - envio - 0.7) / 1.05));
+function valorar(c) {
+  const coste = c.precio * 1.05 + 0.7 + c.envio, margen = c.reventa - coste;
+  const ojo = DUDOSO.test(c.titulo) || c.precio < c.reventa * ajustes.precio_minimo_porcentaje / 100;
+  const veredicto = ojo ? "Ojo: avería o precio sospechoso" : margen >= ajustes.margen_minimo ? "Compraría" : margen > 0 ? "Negociar" : "No compraría";
+  return {coste, margen, veredicto, bien: veredicto === "Compraría"};
+}
+function guardar(nuevos) {
+  try { localStorage.setItem(CLAVE, JSON.stringify(nuevos)); } catch { return false; }
+  candidatos = nuevos; pintar(); return true;
+}
+const cambiar = (id, estado) => guardar(candidatos.map(c => c.id === id ? {...c, estado} : c));
+
+const FILTROS = {juego: ["En juego", c => c.estado === "juego"], compraria: ["Compraría", c => c.estado === "juego" && valorar(c).bien], comprado: ["Comprados", c => c.estado === "comprado"], descartado: ["Descartados", c => c.estado === "descartado"]};
+const VACIO = {juego: "Sin candidatos. Abre una búsqueda de Vinted y comparte aquí el anuncio que te guste.", compraria: "Ningún candidato llega al margen mínimo.", comprado: "Todavía no has marcado compras.", descartado: "Nada descartado."};
+
+function tarjeta(c) {
+  const v = valorar(c), t = crear("article", v.bien ? "bien" : ""), cuerpo = crear("div", "cuerpo"), datos = crear("dl"), ver = crear("div", "botones"), mover = crear("div", "botones");
+  if (c.foto) { const i = crear("img"); i.src = c.foto; i.alt = c.titulo; t.append(i); } else t.append(crear("div", "sinfoto", "Sin foto"));
+  for (const [n, x] of [["Coste total", v.coste], ["Reventa", c.reventa], ["Máx. a pagar", maximo(c.reventa, c.envio)]]) { const d = crear("div"); d.append(crear("dt", "", n), crear("dd", "", euros(x))); datos.append(d); }
+  if (c.enlace) ver.append(enlaceBoton("Ver en Vinted", c.enlace, true));
+  ver.append(enlaceBoton("Comparar en Wallapop", wallapop(c.buscar)));
+  if (c.estado === "juego") mover.append(boton("Comprado", () => cambiar(c.id, "comprado")), boton("Descartar", () => cambiar(c.id, "descartado")));
+  else mover.append(boton("Volver a En juego", () => cambiar(c.id, "juego")), boton("Borrar", () => confirm("¿Borrar «" + c.titulo + "»?") && guardar(candidatos.filter(x => x.id !== c.id))));
+  cuerpo.append(crear("span", "veredicto", v.veredicto), crear("h3", "", c.titulo), crear("p", "margen", (v.margen > 0 ? "+" : "") + euros(v.margen)), datos, ver, mover);
   t.append(cuerpo);
   return t;
 }
+function pintar() {
+  const juego = candidatos.filter(FILTROS.juego[1]), buenos = juego.filter(c => valorar(c).bien);
+  $("titular").textContent = !juego.length ? "Caza consolas" : buenos.length ? `Compraría ${buenos.length}` : "Hoy no compraría nada";
+  $("mejor").textContent = juego.length ? euros(Math.max(...(buenos.length ? buenos : juego).map(c => valorar(c).margen))) : "–";
+  $("capital").textContent = buenos.length ? euros(buenos.reduce((s, c) => s + valorar(c).coste, 0)) : "–";
+  $("cuantos").textContent = juego.length;
+  $("filtros").replaceChildren(...Object.entries(FILTROS).map(([k, [n]]) => { const b = boton(n, () => { filtro = k; pintar(); }); b.setAttribute("aria-pressed", k === filtro); return b; }));
+  const visibles = candidatos.filter(FILTROS[filtro][1]).sort((a, b) => valorar(b).margen - valorar(a).margen);
+  $("lista").replaceChildren(...(visibles.length ? visibles.map(tarjeta) : [crear("p", "vacio", VACIO[filtro])]));
+}
 
-async function leer(archivo) { const r = await fetch(archivo, {cache: "no-store"}); if (!r.ok) throw new Error(r.status); return r.json(); }
+const elegida = () => consolas.find(c => c.nombre === $("consola").value);
+function ponerReventa() { $("reventa").value = elegida()?.reventa ?? ""; }
+function leerTexto(texto) {
+  const enlace = texto.match(/https:\/\/\S+/i)?.[0] ?? "", resto = texto.replace(enlace, " ");
+  let ruta = ""; try { ruta = decodeURIComponent(new URL(enlace).pathname).replace(/^\/items?\/\d*/, "").replace(/[-_/]+/g, " ").trim(); } catch {}
+  const c = consolas.find(c => new RegExp(c.detectar, "i").test(ruta)) ?? consolas.find(c => new RegExp(c.detectar, "i").test(resto));
+  if (c) { $("consola").value = c.nombre; ponerReventa(); }
+  if (!$("titulo").value) $("titulo").value = (ruta || resto.replace(/\s+/g, " ").trim()).slice(0, 120);
+  const precio = resto.match(/(\d+(?:[.,]\d{1,2})?)\s*€/)?.[1];
+  if (precio && !$("precio").value) $("precio").value = precio;
+}
+function abrir(texto = "") {
+  $("formulario").reset(); foto = null; $("vista").hidden = $("error").hidden = true;
+  $("envio").value = ajustes.envio; $("formulario").hidden = false; ponerReventa();
+  if (texto) { $("enlace").value = texto; leerTexto(texto); }
+  $("formulario").scrollIntoView(); $(texto ? "precio" : "enlace").focus();
+}
+const fallo = texto => { $("error").textContent = texto; $("error").hidden = false; };
+$("abrir").onclick = () => abrir();
+$("cancelar").onclick = () => { $("formulario").hidden = true; };
+$("enlace").onchange = () => leerTexto($("enlace").value);
+$("consola").onchange = ponerReventa;
+$("foto").onchange = async () => {
+  foto = null; $("vista").hidden = true;
+  const archivo = $("foto").files[0]; if (!archivo) return;
+  try {
+    const mapa = await createImageBitmap(archivo), escala = Math.min(1, 640 / Math.max(mapa.width, mapa.height)), lienzo = crear("canvas");
+    lienzo.width = Math.round(mapa.width * escala); lienzo.height = Math.round(mapa.height * escala);
+    lienzo.getContext("2d").drawImage(mapa, 0, 0, lienzo.width, lienzo.height);
+    foto = lienzo.toDataURL("image/jpeg", 0.72); $("vista").src = foto; $("vista").hidden = false; $("error").hidden = true;
+  } catch { fallo("No se ha podido abrir esa foto."); }
+};
+$("formulario").onsubmit = e => {
+  e.preventDefault();
+  const [precio, envio, reventa] = ["precio", "envio", "reventa"].map(x => numero($(x).value));
+  if (![precio, envio, reventa].every(Number.isFinite)) return fallo("Escribe precio, envío y reventa solo con números, por ejemplo 49,50.");
+  const enlace = $("enlace").value.match(/https:\/\/\S+/i)?.[0] ?? "", titulo = $("titulo").value.trim();
+  const nuevo = {id: Date.now(), titulo, enlace, precio, envio, reventa, foto, buscar: elegida()?.buscar ?? titulo, estado: "juego"};
+  if (!guardar([nuevo, ...candidatos])) return fallo("No queda espacio. Borra candidatos descartados y prueba otra vez.");
+  $("formulario").hidden = true; filtro = "juego"; pintar(); scrollTo(0, 0);
+};
 
-leer("consolas.json").then(({ajustes, consolas}) => consolas.forEach(c => {
-  const li = crear("li"), botones = crear("div", "botones");
-  botones.append(boton("Vinted", vinted(c, ajustes), true), boton("Wallapop", wallapop(c.buscar)));
-  li.append(crear("strong", "", c.nombre), ` · paga hasta ${maximoVinted(c, ajustes)} €, reventa ${c.reventa} €`, botones);
-  $("busquedas").append(li);
-})).catch(() => $("busquedas").append(crear("li", "", "No se han podido cargar las búsquedas.")));
-
-leer("ofertas.json").then(({actualizado, configurado, ofertas}) => {
-  const n = ofertas.length;
-  $("titular").textContent = n ? `${n} ${n === 1 ? "oferta" : "ofertas"} en eBay` : configurado ? "Hoy no compraría nada" : "Falta conectar eBay";
-  $("fecha").textContent = "Actualizado el " + new Date(actualizado).toLocaleString("es-ES", {dateStyle: "long", timeStyle: "short"});
-  if (!n) { $("ofertas").append(crear("p", "vacio", configurado ? "Ningún anuncio llega ahora al margen mínimo." : "Faltan las claves de eBay. El archivo README explica cómo añadirlas.")); return; }
-  const nombres = [...new Set(ofertas.map(o => o.consola))];
-  $("consola").append(new Option("Todas", ""), ...nombres.map(x => new Option(x, x)));
-  $("filtro").hidden = false;
-  const pintar = () => $("ofertas").replaceChildren(...ofertas.filter(o => !$("consola").value || o.consola === $("consola").value).map(tarjeta));
-  $("consola").onchange = pintar;
+fetch("consolas.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+  ({ajustes, consolas} = d);
+  $("consola").append(...consolas.map(c => new Option(c.nombre, c.nombre)), new Option("Otra", ""));
+  for (const c of consolas) {
+    const li = crear("li"), b = crear("div", "botones"), max = maximo(c.reventa, ajustes.envio);
+    b.append(enlaceBoton("Vinted", "https://www.vinted.es/catalog?" + new URLSearchParams({search_text: c.buscar, price_from: Math.round(c.reventa * ajustes.precio_minimo_porcentaje / 100), price_to: max, order: "newest_first"}), true), enlaceBoton("Wallapop", wallapop(c.buscar)));
+    li.append(crear("strong", "", c.nombre), ` · paga hasta ${max} €, reventa ${c.reventa} €`, b); $("busquedas").append(li);
+  }
   pintar();
-}).catch(() => { $("titular").textContent = "No se han podido cargar las ofertas"; });
+  const p = new URLSearchParams(location.search), texto = [...new Set(["title", "text", "url"].map(k => p.get(k)).filter(Boolean))].join(" ");
+  if (texto) { history.replaceState(null, "", location.pathname); abrir(texto); }
+}).catch(() => { $("titular").textContent = "No se ha podido cargar. Recarga la página."; $("abrir").disabled = true; });
 </script>
 </body>
 </html>
